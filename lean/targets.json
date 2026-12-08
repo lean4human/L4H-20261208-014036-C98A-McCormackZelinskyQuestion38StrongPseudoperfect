@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-014036-C98A-McCormackZelinskyQuestion38StrongPseudoperfect",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\geq 0$, is $60\\cdot 2^n$ strongly pseudoperfect?\n\nA positive integer $N$ is pseudoperfect if some set $S_0$ of its positive proper divisors sums to $N$. It is strongly pseudoperfect if it is pseudoperfect and there is a set $S_1$ of its positive divisors with sum $2N$ such that $d\\in S_1$ if and only if $N/d\\in S_1$ for every positive divisor $d$ of $N$. The definition permits $N$ to belong to $S_1$ or to be absent from it.",
+          "title": "McCormack and Zelinsky’s Question 38 on strong pseudoperfection of 60 times powers of two",
+          "value": "This asks for a family of strongly pseudoperfect numbers with a fixed odd part of 15 and every 2-adic valuation from two onward. A single answer must account for the exact divisor sum and complementary closure at every exponent."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，$60\\cdot 2^n$ 都是强伪完全数吗？\n\n若正整数 $N$ 有一个正真因子集合 $S_0$，其元素之和为 $N$，则称 $N$ 为伪完全数。若 $N$ 是伪完全数，且有一个正因子集合 $S_1$，其元素之和为 $2N$，并且对 $N$ 的每个正因子 $d$ 都有 $d\\in S_1$ 当且仅当 $N/d\\in S_1$，则称 $N$ 为强伪完全数。定义允许 $N$ 属于 $S_1$，也允许它不属于 $S_1$。",
+          "title": "McCormack 与 Zelinsky 第 38 题：60 乘以 2 的幂是否总是强伪完全数",
+          "value": "本题询问奇数部分固定为 15、2 进赋值取遍所有至少为 2 的整数的一族数是否都是强伪完全数。对每个指数都需同时满足精确的因子和与互补封闭性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4, §4, p. 17, Question 38. Definitions in §2 (S₀ and S₁) and §4, pp. 15 and 18. The same question is Question 39 in v1–v3.",
+        "path": "README.md",
+        "prior_credit": "McCormack and Zelinsky give the cases n=0 through 8 and pose the universal question. Wang and Zelinsky’s Theorem 5 concerns powers of a whole strongly pseudoperfect integer under an endpoint hypothesis. The trureturing contribution registered in #31869 and introduced by AlyciaBHZ in commit c69689a5 proves the complementary divisor-set claim for all exponents. Ordinary pseudoperfection follows independently from the proper divisors k, 2k and 3k of N=6k, where k=10·2^n.",
+        "revision": "45f6fb09e478ce7879f7651867028d7aa7cfc81a",
+        "sha256": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81"
+      },
+      "state": "preparing",
+      "target_digest": "a257cdb29312034346fd8f76fbb7c3129539a8620fc92f6977a30594102d0c5f"
+    }
+  }
 }
