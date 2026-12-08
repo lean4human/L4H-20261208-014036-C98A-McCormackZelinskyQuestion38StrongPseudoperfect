@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=0 gives 60, and the universal quantifier covers all later cases.",
+      "clause": "family",
+      "conclusion": "Every member of the family satisfies q38StronglyPseudoperfect.",
+      "definitions": "The ambient integer is 60 times the natural power of two.",
+      "dependencies": "Natural multiplication and powers suffice.",
+      "hypotheses": "No additional condition is imposed on the exponent.",
+      "nonvacuity": "The family is positive and nonempty at every exponent.",
+      "quantifiers": "All nonnegative integer exponents occur exactly as natural numbers.",
+      "scope_and_credit": "v4 §4 p. 17 Question 38, posed as v1 Question 39 by Tim McCormack and Joshua Zelinsky.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N itself is excluded from S₀, and n=0 still permits the witness {10,20,30}.",
+      "clause": "ordinary",
+      "conclusion": "The sum of the chosen proper divisors is N.",
+      "definitions": "Nat.properDivisors consists of positive divisors strictly less than N for positive N.",
+      "dependencies": "Mathlib Nat.properDivisors and Finset.sum.",
+      "hypotheses": "The containing strong predicate explicitly demands 0 < N.",
+      "nonvacuity": "For N=6k, k=10×2^n is positive and k,2k,3k are distinct positive proper divisors of sum N.",
+      "quantifiers": "For each positive N the existential quantifier selects a finite set of divisors.",
+      "scope_and_credit": "§2 p. 5, ordinary pseudoperfect definition, retained in §4 p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 and N may occur together or both be absent.",
+      "clause": "strong",
+      "conclusion": "Both ordinary and strong divisor-sum requirements hold simultaneously, with one S₁ satisfying the closure and sum.",
+      "definitions": "q38StronglyPseudoperfect is positivity, ordinary pseudoperfection, and an existential Finset S₁ contained in N.divisors, closed in both directions under N/d, of sum 2*N.",
+      "dependencies": "Mathlib Nat.divisors, natural division and finite sums.",
+      "hypotheses": "The divisibility restriction makes N/d exact. No relationship between the two witnesses is required by the source.",
+      "nonvacuity": "The exact positive sum forces S₁ nonempty and the independent ordinary condition is retained.",
+      "quantifiers": "Every positive divisor d of N is considered in the complement equivalence of the S₁ witness.",
+      "scope_and_credit": "§2 p. 5 and §4 p. 15. Pinned trureturing theorem proves the complementary-set part and the ordinary condition follows by scaling {1,2,3}.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N∈S₁ is optional and forces 1∈S₁ when chosen; N∉S₁ forces 1∉S₁.",
+      "clause": "endpoints",
+      "conclusion": "The exact total and equivalence are the requirements on S₁.",
+      "definitions": "Complementation exchanges 1 and N, with no imposed membership condition for either.",
+      "dependencies": "Natural divisor membership and exact natural division.",
+      "hypotheses": "N is positive, making the quotient well defined on the positive divisors.",
+      "nonvacuity": "The definition admits the explicit representations and does not condition the conclusion on endpoints.",
+      "quantifiers": "The equivalence ranges over every positive divisor, including endpoints.",
+      "scope_and_credit": "§4 p. 18 expressly distinguishes extremely strongly pseudoperfect numbers, the subject of the separate Question 39.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af51392e096e6eb1e3518f3c3730740c8ceed50d0a0c4fe07868d3c8ac9554d8",
+  "repository": "lean4human/L4H-20261208-014036-C98A-McCormackZelinskyQuestion38StrongPseudoperfect",
+  "reviewer_operation": "site-review-TptxWeI2Fw4TaiCwryVW8c9-sle8o2bn09DaVVv7Ax0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently compared the frozen bilingual registry and source manuscript, the exact registered Target.lean and arXiv:2312.11661v4 pp. 5, 15, 17–18. The four clauses preserve the universal nonnegative exponent, the ordinary proper-divisor sum, the complementary positive-divisor sum of twice the integer, and the optional endpoint convention. The adjacent questions concern distinct properties and are outside the cited Question 38. No substantive source condition is omitted. The source and main target bytes have identical SHA-256 and the source manuscript hash matches the registry.",
+  "source_digest": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81",
+  "target_id": "proposition"
+}
