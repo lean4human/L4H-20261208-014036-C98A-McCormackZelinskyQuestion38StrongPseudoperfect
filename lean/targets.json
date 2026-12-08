@@ -24,6 +24,30 @@
           "value": "本题询问奇数部分固定为 15、2 进赋值取遍所有至少为 2 的整数的一族数是否都是强伪完全数。对每个指数都需同时满足精确的因子和与互补封闭性。"
         }
       },
+      "review": {
+        "boundary_cases": "The base case n=0 gives N=60; every exponent is included. N and 1 may both belong to S₁ or both be absent by complement closure. Section 4 p. 18 adds N membership only for the extreme variant.",
+        "correspondence": {
+          "conclusion": "The proposition is the affirmative answer for every n: both the ordinary pseudoperfect divisor set and a complementary-closed divisor set of sum twice the integer exist.",
+          "correspondence": "The subset conditions, exact sums, two-way complement membership and universal exponent are directly present in the registered Lean file, matching both frozen language versions.",
+          "definitions": "§2 p. 5 defines S₀ as a set of positive proper divisors with sum N and S₁ as a set of positive divisors with sum 2N. §4 p. 15 requires pseudoperfection and complement closure for S₁.",
+          "hypotheses": "Every nonnegative integral exponent is represented by ℕ. Positivity of the ambient integer is explicitly required by q38StronglyPseudoperfect and automatically holds for 60 × 2^n.",
+          "reviewer": "site-review-TptxWeI2Fw4TaiCwryVW8c9-sle8o2bn09DaVVv7Ax0",
+          "scope": "The target covers the entire fixed odd-part 15 family from exponent zero. It is the v4 Question 38 (v1 Question 39), with the paper’s own definition and optional endpoints.",
+          "source_statement": "McCormack and Zelinsky, arXiv:2312.11661v4, §4 p. 17, Question 38: For any n ≥ 0, is 60(2^n) strongly pseudoperfect? The preceding examples run from n=0 through 8."
+        },
+        "dependencies": "The two predicates unpack the paper’s §2 and §4 definitions using Mathlib natural-number divisors and properDivisors, finite sets, natural division and finite sums. There are no extra mathematical hypotheses.",
+        "domains": "The exponent is a natural number including zero. N is the positive natural number 60 × 2^n. Each divisor collection is a Finset of natural numbers, so no multiplicity is counted.",
+        "evidence": {
+          "audit_sha256": "e9adf09ba166b44e0f855e6c3583a6df6eaedc8f39d4889c72fa7185c0462b6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af51392e096e6eb1e3518f3c3730740c8ceed50d0a0c4fe07868d3c8ac9554d8"
+        },
+        "nonvacuity": "There is an actual positive integer N for every exponent. The proper-divisor sum and the complementary divisor sum impose independent existential conditions with exact sums, rather than an implication conditional on the desired property.",
+        "preparer": "site-publication-45f6fb09e478ce7879f7651867028d7aa7cfc81a",
+        "reviewer": "site-review-TptxWeI2Fw4TaiCwryVW8c9-sle8o2bn09DaVVv7Ax0",
+        "source_sha256": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81",
+        "target_digest": "a257cdb29312034346fd8f76fbb7c3129539a8620fc92f6977a30594102d0c5f"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "45f6fb09e478ce7879f7651867028d7aa7cfc81a",
         "sha256": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a257cdb29312034346fd8f76fbb7c3129539a8620fc92f6977a30594102d0c5f"
     }
   }
