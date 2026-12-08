@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\geq 0$, is $60\\cdot 2^n$ strongly pseudoperfect?",
+      "id": "family",
+      "lean_fragment": "∀ n : ℕ, q38StronglyPseudoperfect (60 * 2 ^ n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $N$ is pseudoperfect if some set $S_0$ of its positive proper divisors sums to $N$.",
+      "id": "ordinary",
+      "lean_fragment": "∃ S₀ : Finset ℕ, S₀ ⊆ N.properDivisors ∧ ∑ d ∈ S₀, d = N",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "it is pseudoperfect and there is a set $S_1$ of its positive divisors with sum $2N$ such that $d\\in S_1$ if and only if $N/d\\in S_1$ for every positive divisor $d$ of $N$.",
+      "id": "strong",
+      "lean_fragment": "0 < N ∧ q38Pseudoperfect N ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The definition permits $N$ to belong to $S_1$ or to be absent from it.",
+      "id": "endpoints",
+      "lean_fragment": "(∀ d ∈ N.divisors, d ∈ S₁ ↔ N / d ∈ S₁) ∧ ∑ d ∈ S₁, d = 2 * N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45f6fb09e478ce7879f7651867028d7aa7cfc81a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the full universal question with both existential divisor sets, distinct divisors, exact sums, and optional endpoint pair.",
+      "credit": "Tim McCormack and Joshua Zelinsky posed the question in 2023 (v1 Question 39) and retained it as v4 Question 38 in 2026. The nine examples are theirs. The pinned trureturing result introduced by AlyciaBHZ (commit c69689a5) supplies the all-exponent complementary-set construction. The independent ordinary divisor set comes from scaling {1,2,3}.",
+      "motivation": "The question tests whether an explicit infinite family with odd part 15 admits strong pseudoperfect representations at every 2-adic valuation at least two.",
+      "statement": "For every integer $n\\geq 0$, is $60\\cdot 2^n$ strongly pseudoperfect?\n\nA positive integer $N$ is pseudoperfect if some set $S_0$ of its positive proper divisors sums to $N$. It is strongly pseudoperfect if it is pseudoperfect and there is a set $S_1$ of its positive divisors with sum $2N$ such that $d\\in S_1$ if and only if $N/d\\in S_1$ for every positive divisor $d$ of $N$. The definition permits $N$ to belong to $S_1$ or to be absent from it.",
+      "title": "McCormack and Zelinsky’s Question 38 on strong pseudoperfection of 60 times powers of two"
+    },
+    "zh": {
+      "contribution": "冻结目标保留全部非负整数指数、两个因子集合、精确求和、互补双向封闭和可选端点对。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 于 2023 年第 1 版提出第 39 题，2026 年第 4 版为第 38 题，并给出前九个实例。固定 trureturing 提交中由 AlyciaBHZ 引入的定理给出全指数互补因子集构造，普通伪完全分解由 {1,2,3} 等比放大得到。",
+      "motivation": "本题检验奇数部分为 15、二进赋值从 2 起遍历的一族正整数能否全部具有强伪完全分解。",
+      "statement": "对每个非负整数 $n$，$60\\cdot 2^n$ 都是强伪完全数吗？\n\n若正整数 $N$ 有一个正真因子集合 $S_0$，其元素之和为 $N$，则称 $N$ 为伪完全数。若 $N$ 是伪完全数，且有一个正因子集合 $S_1$，其元素之和为 $2N$，并且对 $N$ 的每个正因子 $d$ 都有 $d\\in S_1$ 当且仅当 $N/d\\in S_1$，则称 $N$ 为强伪完全数。定义允许 $N$ 属于 $S_1$，也允许它不属于 $S_1$。",
+      "title": "McCormack 与 Zelinsky 第 38 题：60 乘以 2 的幂是否总是强伪完全数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-014036-C98A-McCormackZelinskyQuestion38StrongPseudoperfect",
+  "review_scope": {
+    "boundary_cases": "The base case n=0 gives N=60; every exponent is included. N and 1 may both belong to S₁ or both be absent by complement closure. Section 4 p. 18 adds N membership only for the extreme variant.",
+    "correspondence": {
+      "conclusion": "The proposition is the affirmative answer for every n: both the ordinary pseudoperfect divisor set and a complementary-closed divisor set of sum twice the integer exist.",
+      "correspondence": "The subset conditions, exact sums, two-way complement membership and universal exponent are directly present in the registered Lean file, matching both frozen language versions.",
+      "definitions": "§2 p. 5 defines S₀ as a set of positive proper divisors with sum N and S₁ as a set of positive divisors with sum 2N. §4 p. 15 requires pseudoperfection and complement closure for S₁.",
+      "hypotheses": "Every nonnegative integral exponent is represented by ℕ. Positivity of the ambient integer is explicitly required by q38StronglyPseudoperfect and automatically holds for 60 × 2^n.",
+      "reviewer": "site-review-TptxWeI2Fw4TaiCwryVW8c9-sle8o2bn09DaVVv7Ax0",
+      "scope": "The target covers the entire fixed odd-part 15 family from exponent zero. It is the v4 Question 38 (v1 Question 39), with the paper’s own definition and optional endpoints.",
+      "source_statement": "McCormack and Zelinsky, arXiv:2312.11661v4, §4 p. 17, Question 38: For any n ≥ 0, is 60(2^n) strongly pseudoperfect? The preceding examples run from n=0 through 8."
+    },
+    "dependencies": "The two predicates unpack the paper’s §2 and §4 definitions using Mathlib natural-number divisors and properDivisors, finite sets, natural division and finite sums. There are no extra mathematical hypotheses.",
+    "domains": "The exponent is a natural number including zero. N is the positive natural number 60 × 2^n. Each divisor collection is a Finset of natural numbers, so no multiplicity is counted.",
+    "nonvacuity": "There is an actual positive integer N for every exponent. The proper-divisor sum and the complementary divisor sum impose independent existential conditions with exact sums, rather than an implication conditional on the desired property.",
+    "preparer": "site-publication-45f6fb09e478ce7879f7651867028d7aa7cfc81a",
+    "reviewer": "site-review-TptxWeI2Fw4TaiCwryVW8c9-sle8o2bn09DaVVv7Ax0",
+    "source_sha256": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81",
+    "target_digest": "a257cdb29312034346fd8f76fbb7c3129539a8620fc92f6977a30594102d0c5f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4, §4, p. 17, Question 38. Definitions in §2 (S₀ and S₁) and §4, pp. 15 and 18. The same question is Question 39 in v1–v3.",
+    "path": "README.md",
+    "prior_credit": "McCormack and Zelinsky give the cases n=0 through 8 and pose the universal question. Wang and Zelinsky’s Theorem 5 concerns powers of a whole strongly pseudoperfect integer under an endpoint hypothesis. The trureturing contribution registered in #31869 and introduced by AlyciaBHZ in commit c69689a5 proves the complementary divisor-set claim for all exponents. Ordinary pseudoperfection follows independently from the proper divisors k, 2k and 3k of N=6k, where k=10·2^n.",
+    "revision": "45f6fb09e478ce7879f7651867028d7aa7cfc81a",
+    "sha256": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81"
+  },
+  "source_digest": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81",
+  "sources": {
+    "README.md": {
+      "sha256": "4f6dde802bd8d9bac72148330af8af9b4f4a2ec9d188afc0c15453c6e81dda81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A positive integer is pseudoperfect if some set of proper divisors sums to it. -/\ndef q38Pseudoperfect (N : ℕ) : Prop :=\n  ∃ S₀ : Finset ℕ, S₀ ⊆ N.properDivisors ∧ ∑ d ∈ S₀, d = N\n\n/-- Strong pseudoperfection as in McCormack–Zelinsky, arXiv:2312.11661v4, §4. -/\ndef q38StronglyPseudoperfect (N : ℕ) : Prop :=\n  0 < N ∧ q38Pseudoperfect N ∧\n    ∃ S₁ : Finset ℕ, S₁ ⊆ N.divisors ∧\n      (∀ d ∈ N.divisors, d ∈ S₁ ↔ N / d ∈ S₁) ∧ ∑ d ∈ S₁, d = 2 * N\n\n/-- Question 38, with zero included among the exponents. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, q38StronglyPseudoperfect (60 * 2 ^ n)\n",
+    "state": "preparing",
+    "target_digest": "a257cdb29312034346fd8f76fbb7c3129539a8620fc92f6977a30594102d0c5f"
+  },
+  "target_id": "proposition"
+}
